@@ -6,7 +6,7 @@ function Navbar({ isMobile }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <header>
-      <nav className="flex justify-between backdrop-blur-sm text-white items-center w-screen px-4 py-3 select-none fixed top-0 left-0 z-20">
+      <nav className="flex justify-between bg-black/25  text-white items-center w-screen px-4 py-3 select-none fixed top-0 left-0 z-20">
         <div className="">
           <img
             src="https://ik.imagekit.io/sas2seqly/LopInn/logo.png?updatedAt=1773022427960"
@@ -21,16 +21,18 @@ function Navbar({ isMobile }) {
         </div>
         <div>
           <button
-            className="rounded-full w-32 border-2 h-fit py-3 border-[#7BC24A] font-bold text-sm md:text-lg hover:bg-[#7BC24A] hover:decoration-0"
-            href="/Rooms"
-            aria-label="book now button"
-          >
-            Book Now
-          </button>
+          className={`rounded-full Poppins bg-[#357A1E] hover:bg-[#649f3c] text-white font-medium text-sm transition-colors py-3.5 px-7 whitespace-nowrap ${
+            isMobile ? "col-span-2 w-full" : "w-fit"
+          }`}
+          href="/Rooms"
+          aria-label="book now button"
+        >
+          Book Now
+        </button>
         </div>
         {/* <!-- From Uiverse.io by vk-uiux -->  */}
         {isMobile && (
-          <div className={`  rounded-lg py-3 px-1 bg-[#7BC24A] text-white/50`}>
+          <div className={`  rounded-lg py-3 px-1 bg-[#357A1E] text-white/50`}>
             <div id="menuToggle" className="scale-75">
               <input
                 id="checkbox"
@@ -49,7 +51,7 @@ function Navbar({ isMobile }) {
 
         {isOpen && (
           <motion.div
-            className="absolute justify-end rounded-lg bg-[#7BC24A] backdrop-blur-sm py-3 px-2 overflow-hidden text-center top-16 right-4 sm:hidden"
+            className="absolute justify-end rounded-lg bg-[#357A1E] backdrop-blur-sm py-3 px-2 overflow-hidden text-center top-16 right-4 sm:hidden"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1 }}
