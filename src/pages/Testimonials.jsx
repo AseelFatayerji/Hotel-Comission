@@ -65,7 +65,7 @@ function Testimonials({ isMobile }) {
         <p className="text-lg font-light text-green-900 md:text-xl">Reviews</p>
       </label>
       <div className="flex p-2 justify-center">
-        <div class="sk-ww-google-reviews" data-embed-id="25723891"></div>
+        <div className="sk-ww-google-reviews" data-embed-id="25723891"></div>
 
       </div>
     </div>

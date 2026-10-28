@@ -19,7 +19,7 @@ function MainPage() {
   const isMobile = useMediaQuery({ query: "(max-width: 850px)" });
   return (
     <>
-      <Navbar />
+      <Navbar isMobile={isMobile}/>
       <div className="section1">
         <Hero isMobile={isMobile} />
       </div>

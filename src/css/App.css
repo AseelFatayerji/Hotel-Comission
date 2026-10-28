@@ -1,6 +1,10 @@
 :root {
-  --color: #7BC24A;
-  --err: #ff0000
+  --color: #1f6f85;
+  --accent: #357a1e;
+  --badges: #fcc141;
+  --light: #bf1e2e;
+  --dark: #3b5388;
+  --err: #ff0000;
 }
 
 .Poppins {
@@ -22,12 +26,34 @@ nav a {
   letter-spacing: 1.5px;
 }
 
-nav a:hover {
-  background: #B9DB92;
+/* From Uiverse.io by biswacpcode */
+nav a {
+  color: white;
+  text-decoration: none;
+  border: none;
+  background: none;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
 }
 
-nav a.active {
-  background: #B9DB92;
+nav a::before {
+  margin-left: auto;
+}
+
+nav a::after {
+  content: "";
+  width: 0%;
+  height: 2.5px;
+  background: var(--badges);
+  display: block;
+  transition: 0.5s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+nav a:active::after {
+  width: 100%;
 }
 
 input {
@@ -146,7 +172,6 @@ select:active {
   transition: background 0s;
 }
 
-
 input {
   color: var(--primary-color);
 }
@@ -191,7 +216,7 @@ select {
   }
 }
 
-/* From Uiverse.io by vk-uiux */ 
+/* From Uiverse.io by vk-uiux */
 #checkbox {
   display: none;
 }
@@ -202,7 +227,7 @@ select {
   cursor: pointer;
   margin: auto;
   display: block;
-  height: calc(0.25rem * 3 + 0.1rem  * 2);
+  height: calc(0.25rem * 3 + 0.1rem * 2);
 }
 
 .bar {
@@ -214,27 +239,27 @@ select {
   background: white;
   color: inherit;
   opacity: 1;
-  transition: none 0.35s cubic-bezier(.5,-0.35,.35,1.5) 0s;
+  transition: none 0.35s cubic-bezier(0.5, -0.35, 0.35, 1.5) 0s;
 }
 
 /***** Collapse Animation *****/
 
 .bar--top {
   bottom: calc(50% + 0.08rem + 1rem / 2);
-  transition-property: bottom,margin,transform;
-  transition-delay: calc(0s + 0.35s),0s,0s;
+  transition-property: bottom, margin, transform;
+  transition-delay: calc(0s + 0.35s), 0s, 0s;
 }
 
 .bar--middle {
-  top: calc(50% - 4px/ 2);
-  transition-property: top,opacity;
-  transition-duration: 0.35s,0s;
-  transition-delay: calc(0s + 0.35s * 1.3),calc(0s + 0.35s * 1.3);
+  top: calc(50% - 4px / 2);
+  transition-property: top, opacity;
+  transition-duration: 0.35s, 0s;
+  transition-delay: calc(0s + 0.35s * 1.3), calc(0s + 0.35s * 1.3);
 }
 
 .bar--bottom {
   top: calc(50% + 0.08rem + 1rem / 2);
-  transition-property: top,transform;
+  transition-property: top, transform;
   transition-delay: 0s;
 }
 
@@ -242,86 +267,89 @@ select {
   bottom: calc(50% - 0.08rem - 0.4rem);
   margin-bottom: calc(0.08rem + 0.5rem / 2);
   transform: rotate(45deg);
-  transition-delay: calc(0s + 0.35s * .3),calc(0s + 0.35s * 1.3),calc(0s + 0.35s * 1.3);
+  transition-delay:
+    calc(0s + 0.35s * 0.3), calc(0s + 0.35s * 1.3), calc(0s + 0.35s * 1.3);
 }
 
 #checkbox:checked + .toggle .bar--middle {
   top: calc(40% + 0.08rem);
   opacity: 0;
-  transition-duration: 0.35s,0s;
-  transition-delay: 0s,calc(0s + 0.35s);
+  transition-duration: 0.35s, 0s;
+  transition-delay: 0s, calc(0s + 0.35s);
 }
 
 #checkbox:checked + .toggle .bar--bottom {
   top: calc(40% - 0.08rem / 2);
   transform: rotate(-45deg);
-  transition-delay: calc(0s + 0.35s * 1.3),calc(0s + 0.35s * 1.3);
+  transition-delay: calc(0s + 0.35s * 1.3), calc(0s + 0.35s * 1.3);
 }
 
 @media (min-width: 810px) {
   .bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 4px;
-  border-radius: calc(4px / 2);
-  background: transparent;
-  color: inherit;
-  opacity: 1;
-  transition: none 0.35s cubic-bezier(.5,-0.35,.35,1.5) 0s;
-}
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: calc(4px / 2);
+    background: transparent;
+    color: inherit;
+    opacity: 1;
+    transition: none 0.35s cubic-bezier(0.5, -0.35, 0.35, 1.5) 0s;
+  }
 }
 
-/* From Uiverse.io by satyamchaudharydev */ 
+/* From Uiverse.io by satyamchaudharydev */
 .loading {
- --speed-of-animation: 0.9s;
- --gap: 6px;
- --first-color: #87d551;
- --second-color: #86e93d;
- --third-color: #f6bb02;
- --fourth-color: #1b89a9;
- --fifth-color: #1b89a9;
- display: flex;
- justify-content: center;
- align-items: center;
- width: 100px;
- gap: 6px;
- height: 100px;
+  --speed-of-animation: 0.9s;
+  --gap: 6px;
+  --first-color: #f6bb02;
+  --second-color: #86e93d;
+  --third-color: #357a1e;
+  --fourth-color: #1f6f85;
+  --fifth-color: #3b5388;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100px;
+  gap: 6px;
+  height: 100px;
 }
 
 .loading span {
- width: 4px;
- height: 90px;
- background: var(--first-color);
- animation: scale var(--speed-of-animation) ease-in-out infinite;
+  width: 4px;
+  height: 90px;
+  background: var(--first-color);
+  animation: scale var(--speed-of-animation) ease-in-out infinite;
 }
 
 .loading span:nth-child(2) {
- background: var(--second-color);
- animation-delay: -0.8s;
+  background: var(--second-color);
+  animation-delay: -0.8s;
 }
 
 .loading span:nth-child(3) {
- background: var(--third-color);
- animation-delay: -0.7s;
+  background: var(--third-color);
+  animation-delay: -0.7s;
 }
 
 .loading span:nth-child(4) {
- background: var(--fourth-color);
- animation-delay: -0.6s;
+  background: var(--fourth-color);
+  animation-delay: -0.6s;
 }
 
 .loading span:nth-child(5) {
- background: var(--fifth-color);
- animation-delay: -0.5s;
+  background: var(--fifth-color);
+  animation-delay: -0.5s;
 }
 
 @keyframes scale {
- 0%, 40%, 100% {
-  transform: scaleY(0.05);
- }
+  0%,
+  40%,
+  100% {
+    transform: scaleY(0.05);
+  }
 
- 20% {
-  transform: scaleY(1);
- }
+  20% {
+    transform: scaleY(1);
+  }
 }
