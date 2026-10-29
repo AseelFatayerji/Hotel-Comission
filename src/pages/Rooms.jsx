@@ -117,14 +117,14 @@ export default function Rooms() {
 
   return (
     <div className="w-screen font-['DM_Sans']">
-      <header className="bg-[#1f6f85] px-6 py-14 text-center">
-        <p className="mb-2 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+      <header className="bg-[#1f6f85] px-6 py-24 text-center">
+        <p className="mb-2 text-[11px] uppercase tracking-widest Poppins text-[#7BC24A]">
           Accommodations
         </p>
-        <h1 className="mb-3 font-['PT_Serif'] text-4xl font-bold text-white">
+        <h1 className="mb-3 font-['PT_Serif'] text-5xl font-bold text-white">
           Rooms Crafted for Every Family
         </h1>
-        <p className="mx-auto max-w-md text-sm leading-relaxed text-white/70">
+        <p className="mx-auto max-w-md text-sm leading-relaxed Poppins text-white/70">
           Each room is thoughtfully designed to offer comfort, warmth, and a
           sense of peaceful belonging.
         </p>

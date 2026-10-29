@@ -344,7 +344,6 @@ function Booking() {
           </div>
         </div>
       )}
-      <Footer />
       {popupStatus === "loading" && (
         <PayementPopup
           status={popupStatus}
