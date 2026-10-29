@@ -6,8 +6,6 @@ import {
   faPumpSoap,
   faMugHot,
   faLock,
-  faBellConcierge,
-  faBroom,
   faBathtub,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -23,12 +21,26 @@ const amenities = [
   { icon: faWifi, label: "Free High-Speed Wi-Fi" },
   { icon: faTv, label: "Smart TV" },
   { icon: faSnowflake, label: "Air Conditioner" },
-  { icon: faPumpSoap, label: "Premium Toiletries" },
-  { icon: faMugHot, label: "Coffee" },
+  { icon: faPumpSoap, label: "Toiletries" },
+  { icon: faMugHot, label: "Coffee & Coffee maker" },
   { icon: faLock, label: "Electronic Safe" },
   { icon: faBathtub, label: "Private Bathroom" },
-  { icon: faBroom, label: "Daily Housekeeping" },
-  ];
+  {
+    svg: (
+      <svg
+        fill="#7BC24A"
+        width="0.875rem"
+        height="0.875rem"
+        viewBox="0 0 50 50"
+        xmlns="http://www.w3.org/2000/svg"
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+      >
+        <path d="M10 0C8.347656 0 7 1.347656 7 3L7 18L43 18L43 3C43 1.347656 41.652344 0 40 0 Z M 14 6C14.550781 6 15 6.449219 15 7L15 14C15 14.550781 14.550781 15 14 15C13.449219 15 13 14.550781 13 14L13 7C13 6.449219 13.449219 6 14 6 Z M 7 20L7 44C7 45.652344 8.347656 47 10 47L10 48C10 49.101563 10.898438 50 12 50L15 50C16.101563 50 17 49.101563 17 48L17 47L33 47L33 48C33 49.101563 33.898438 50 35 50L38 50C39.101563 50 40 49.101563 40 48L40 47C41.652344 47 43 45.652344 43 44L43 20 Z M 14 23C14.550781 23 15 23.449219 15 24L15 31C15 31.554688 14.550781 32 14 32C13.449219 32 13 31.554688 13 31L13 24C13 23.449219 13.449219 23 14 23Z" />
+      </svg>
+    ),
+    label: "Mini Fridge",
+  },
+];
 
 function RoomRow({ room, reverse, availableQty }) {
   const navigate = useNavigate();
@@ -155,13 +167,17 @@ export default function Rooms() {
           comforts.
         </p>
         <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
-          {amenities.map(({ icon, label }) => (
+          {amenities.map(({ icon, label, svg }) => (
             <div
               key={label}
               className="flex items-center gap-3 rounded-xl bg-white px-4 py-4 text-left shadow-sm"
             >
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf5e0] text-[#7BC24A]">
-                <FontAwesomeIcon icon={icon} className="text-sm" />
+                {icon ? (
+                  <FontAwesomeIcon icon={icon} className="text-sm" />
+                ) : (
+                  svg
+                )}
               </span>
               <span className="text-sm text-neutral-700">{label}</span>
             </div>
