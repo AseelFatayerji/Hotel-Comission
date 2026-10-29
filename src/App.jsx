@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import Booking from "./pages/Booking";
 import MainPage from "./pages/MainPage";
-import ScrollToTop from "./components/ScrollReset";
+import ScrollToTop from "./components/interactive/ScrollReset";
 
 import "./css/App.css";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
