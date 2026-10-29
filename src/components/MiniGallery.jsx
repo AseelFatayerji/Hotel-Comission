@@ -2,11 +2,11 @@ import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const images = {
-  room: "",
-  pool: "",
-  suite: "",
-  dining: "",
-  deck: "",
+  room: "https://ik.imagekit.io/sas2seqly/LopInn/Deluxe.jpg?updatedAt=1773022594054",
+  desk: "https://ik.imagekit.io/sas2seqly/LopInn/Reception%203.HEIC",
+  suite: "https://ik.imagekit.io/sas2seqly/LopInn/IMG_3612.HEIC",
+  lobby: "https://ik.imagekit.io/sas2seqly/LopInn/Reception%204.HEIC",
+  guide: "https://ik.imagekit.io/sas2seqly/LopInn/Guides.HEIC",
 };
 
 export default function Gallery() {
@@ -27,8 +27,8 @@ export default function Gallery() {
             </p>
           </div>
           <a
-            href="/gallery"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3f8f1f] hover:underline"
+            href="/Gallery"
+            className="inline-flex items-center gap-1.5 text-sm font-medium Poppins text-[#3f8f1f] hover:underline"
           >
             See Full Gallery <FontAwesomeIcon icon={faArrowRight} />
           </a>
@@ -41,8 +41,8 @@ export default function Gallery() {
             className="col-span-2 h-64 w-full rounded-2xl object-cover md:col-span-1 md:row-span-2 md:h-full"
           />
           <img
-            src={images.pool}
-            alt="Pool"
+            src={images.desk}
+            alt="desk"
             className="h-40 w-full rounded-2xl object-cover md:h-full"
           />
           <img
@@ -51,13 +51,13 @@ export default function Gallery() {
             className="h-40 w-full rounded-2xl object-cover md:h-full"
           />
           <img
-            src={images.dining}
-            alt="Dining"
+            src={images.lobby}
+            alt="lobby"
             className="h-40 w-full rounded-2xl object-cover md:h-full"
           />
           <img
-            src={images.deck}
-            alt="Deck"
+            src={images.guide}
+            alt="guide"
             className="h-40 w-full rounded-2xl object-cover md:h-full"
           />
         </div>
