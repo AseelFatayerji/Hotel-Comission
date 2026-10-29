@@ -1,7 +1,7 @@
 import React from "react";
 import CountUp from "./interactive/CountUp";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
+import { faPercentage, faPlus } from "@fortawesome/free-solid-svg-icons";
 
 function Numbers() {
   const getYear = new Date().getFullYear();
@@ -28,7 +28,7 @@ function Numbers() {
         <div className="flex items-center text-center">
           <CountUp
             from={0}
-            to={100}
+            to={300}
             mode="count"
             easing="easeOut"
             format="standard"
@@ -47,7 +47,7 @@ function Numbers() {
         <div className="flex items-center text-center">
           <CountUp
             from={0}
-            to={100}
+            to={98}
             mode="count"
             easing="easeOut"
             format="standard"
@@ -58,7 +58,7 @@ function Numbers() {
             trigger="view"
             className="count-up-text "
           />
-          <FontAwesomeIcon icon={faPlus} className="text-2xl pt-1" />
+          <FontAwesomeIcon icon={faPercentage} className="text-2xl pt-1" />
         </div>
         <h5 className="text-xl font-light text-neutral-300/60">Rating</h5>
       </div>
