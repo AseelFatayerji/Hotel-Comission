@@ -20,7 +20,7 @@ function Map() {
     <GoogleMap
       mapContainerClassName="rounded-2xl w-full h-[37rem]"
       center={location}
-      zoom={20}
+      zoom={18}
       onLoad={(map) => {
         mapRef.current = map;
       }}

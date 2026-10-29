@@ -130,7 +130,7 @@ export default function Rooms() {
   return (
     <div className="w-screen font-['DM_Sans']">
       <header className="bg-[#1f6f85] px-6 py-24 text-center">
-        <p className="mb-2 text-[11px] uppercase tracking-widest Poppins text-[#7BC24A]">
+        <p className="mb-2 text-sm text-bold Poppins uppercase tracking-widest Poppins text-[#7BC24A]">
           Accommodations
         </p>
         <h1 className="mb-3 font-['PT_Serif'] text-5xl font-bold text-white">
@@ -156,7 +156,7 @@ export default function Rooms() {
       </section>
 
       <section className="bg-[#ebe8dc] px-6 py-14 text-center">
-        <p className="mb-2 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+        <p className="mb-2 text-sm uppercase tracking-widest Poppins text-bold text-[#7BC24A]">
           All Rooms Include
         </p>
         <h2 className="mb-3 font-['PT_Serif'] text-3xl font-bold text-neutral-800">

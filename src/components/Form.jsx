@@ -1,4 +1,12 @@
 import { useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faPaperPlane } from "@fortawesome/free-solid-svg-icons";
+
+const topics = ["Booking", "General Question", "Events", "Other"];
+
+const label = "mb-1 block text-sm text-neutral-700";
+const field =
+  "w-full rounded-full border border-[#e4e8d8] bg-[#f6f8ef] px-4 py-2.5 text-sm text-neutral-700 outline-none placeholder:text-neutral-400 focus:border-[#1f6f85]";
 
 export default function ContactForm() {
   const [result, setResult] = useState("");
@@ -26,54 +34,74 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="bg-white rounded-2xl flex flex-col justify-center px-10 py-5 gap-5 shadow-[6px_5px_6px_0px_rgba(0,0,0,0.1)]"
+      className="flex flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm"
     >
-      <div>
-        <fieldset className="text-start border-2 text-neutral-500 border-neutral-500 rounded-lg p-2">
-          <legend className="px-1">Name</legend>
+      <h3 className=" text-2xl font-bold text-neutral-800">
+        Send Us a Message
+      </h3>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label>
+          <span className={label}>First Name</span>
           <input
-            name="name"
+            name="first_name"
             type="text"
-            className="w-full h-full outline-none text-lg"
-            placeholder="Enter your name"
-            aria-label="name input for contact form"
+            placeholder="Your first name"
+            className={field}
             required
           />
-        </fieldset>
-      </div>
-      <div>
-        <fieldset className="text-start border-2 text-neutral-500 border-neutral-500 rounded-lg p-2">
-          <legend className="px-1">Email</legend>
+        </label>
+        <label>
+          <span className={label}>Last Name</span>
           <input
-            name="email"
-            type="email"
-            className="w-full h-full outline-none text-lg"
-            placeholder="Enter your email"
-            aria-label="email input for contact from"
+            name="last_name"
+            type="text"
+            placeholder="Your last name"
+            className={field}
             required
           />
-        </fieldset>
+        </label>
       </div>
-      <div>
-        <fieldset className="text-start border-2 text-neutral-500 border-neutral-500 rounded-lg p-2">
-          <legend className="px-1">Message</legend>
-          <textarea
-            name="messga"
-            className="w-full h-full outline-none text-lg"
-            placeholder="Enter your message"
-            aria-label="message input for contact form"
-            required
-          />
-        </fieldset>
-      </div>
+      <label>
+        <span className={label}>Email Address</span>
+        <input
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          className={field}
+          required
+        />
+      </label>
+      <label>
+        <span className={label}>Subject</span>
+        <select name="subject" defaultValue="" className={field} required>
+          <option value="" disabled>
+            Select a topic
+          </option>
+          {topics.map((t) => (
+            <option key={t} value={t}>
+              {t}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        <span className={label}>Message</span>
+        <textarea
+          name="message"
+          rows={4}
+          placeholder="Tell us how we can help..."
+          className={`${field} rounded-xl`}
+          required
+        />
+      </label>
       <button
         type="submit"
-        className="w-fit px-6 py-2 self-center text-lg rounded-lg border-2 border-[#7BC24A] custom-button md:text-xl"
-        aria-label="submit button for contact form"
+        className="flex items-center justify-center gap-2 rounded-full bg-[#1f6f85] py-3 text-sm Poppins font-medium text-white"
       >
-        Contact
+        Send Message
+        <FontAwesomeIcon icon={faPaperPlane} className="text-xs" />
       </button>
-      <span>{result}</span>
+      {result && <span className="text-sm text-neutral-600">{result}</span>}
     </form>
   );
 }

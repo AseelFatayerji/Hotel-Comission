@@ -65,7 +65,7 @@ function Calendar({ checkin, checkout, onPick }) {
         >
           <FontAwesomeIcon icon={faChevronLeft} />
         </button>
-        <span className="font-['PT_Serif'] text-sm font-bold">
+        <span className=" text-sm font-bold">
           {view.toLocaleDateString("en-US", { month: "long", year: "numeric" })}
         </span>
         <button
@@ -139,7 +139,7 @@ function RoomResult({ room, isAvailable }) {
         }`}
       >
         <div className="justify-between flex flex-col h-full">
-          <h3 className="font-['PT_Serif'] text-2xl  font-bold text-neutral-800">
+          <h3 className=" text-2xl  font-bold text-neutral-800">
             {room.id}
           </h3>
           {isAvailable ? (
@@ -155,7 +155,7 @@ function RoomResult({ room, isAvailable }) {
           )}
         </div>
         <div className="flex flex-col items-end">
-          <span className="font-['PT_Serif'] text-xl font-bold text-[#1f6f85]">
+          <span className=" text-xl font-bold text-[#1f6f85]">
             ${room.Price}
           </span>
           <span className="mb-3 text-[10px] text-neutral-500">per night</span>
@@ -242,11 +242,11 @@ export default function Availability() {
 
   return (
     <div className="w-screen bg-[#faf9f4] font-['DM_Sans']">
-      <header className="bg-[#1f6f85] px-6 py-22 text-center">
-        <p className="mb-2 text-[11px] uppercase tracking-widest Poppins font-bold text-[#7BC24A]">
+      <header className="bg-[#1f6f85] px-6 py-24 text-center">
+        <p className="mb-2 text-sm Poppins uppercase tracking-widest Poppins  text-[#7BC24A]">
           Plan Your Visit
         </p>
-        <h1 className="mb-3 font-['PT_Serif'] text-4xl font-bold text-white">
+        <h1 className="mb-3  text-4xl font-bold text-white">
           Check Availability
         </h1>
         <p className="text-sm text-white/70">
@@ -360,10 +360,10 @@ export default function Availability() {
         </aside>
 
         <main ref={resultsRef}>
-          <p className="mb-1 text-[11px] uppercase tracking-widest Poppins text-bold text-[#7BC24A]">
+          <p className="mb-1 text-sm  Poppins uppercase tracking-widest Poppins  text-[#7BC24A]">
             Available Rooms
           </p>
-          <h2 className="mb-5 font-['PT_Serif'] text-2xl font-bold text-neutral-800">
+          <h2 className="mb-5  text-2xl font-bold text-neutral-800">
             {checkin && checkout
               ? `Rooms for ${fmtShort(checkin)} – ${fromISO(checkout).getDate()}`
               : "Rooms"}
