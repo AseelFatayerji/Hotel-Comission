@@ -1,6 +1,20 @@
 import Testimonial_Card from "../components/Testimonial_Card";
 import pfp from "../assets/dumby-data.jpg";
+import { useEffect, useRef } from "react";
+
 function Testimonials({ isMobile }) {
+  const widgetRef = useRef(null);
+
+  useEffect(() => {
+    if (widgetRef.current) widgetRef.current.innerHTML = "";
+    const script = document.createElement("script");
+    script.src = "https://widgets.sociablekit.com/google-reviews/widget.js";
+    script.async = true;
+    document.body.appendChild(script);
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
   const tempData = [
     {
       rating: 4,
@@ -62,11 +76,16 @@ function Testimonials({ isMobile }) {
         }`}
       >
         What Our Guests Say.
-        <p className="text-lg font-light text-green-900 md:text-xl">Reviews</p>
+        <p className="text-lg text-[#357a1e] md:text-xl Poppins font-bold">
+          Reviews
+        </p>
       </label>
       <div className="flex p-2 justify-center">
-        <div class="sk-ww-google-reviews" data-embed-id="25725692"></div>
-      
+        <div
+          ref={widgetRef}
+          className="sk-ww-google-reviews"
+          data-embed-id="25725692"
+        ></div>
       </div>
     </div>
   );

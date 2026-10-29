@@ -34,7 +34,7 @@ function MainPage() {
           <Numbers isMobile={isMobile} />
         </div>
         <div className="section3 overflow-hidden">
-          {/* <Testimonials isMobile={isMobile} /> */}
+          <Testimonials isMobile={isMobile} />
         </div>
         <div className="section4 ">
           <Promotions isMobile={isMobile} />
