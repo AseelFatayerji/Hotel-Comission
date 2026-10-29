@@ -11,6 +11,10 @@ import "./css/App.css";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
 import Room from "./pages/Rooms";
 import Contact from "./pages/Contact";
+import Availability from "./pages/Availability";
+import Gallery from "./pages/Gallery";
+import Navbar from "./components/Navbar";
+import Footer from "./pages/Footer";
 
 function App() {
   const dispatch = useDispatch();
@@ -29,6 +33,7 @@ function App() {
         }}
       >
         <Router>
+          <Navbar />
           <ScrollToTop />
           <Routes>
             <Route path="/" element={<MainPage />} />
@@ -38,6 +43,7 @@ function App() {
             <Route path="/Rooms" element={<Room />} />
             <Route path="/Contact" element={<Contact />} />
           </Routes>
+          <Footer />
         </Router>
       </PayPalScriptProvider>
     </>
