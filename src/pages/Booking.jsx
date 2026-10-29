@@ -41,8 +41,6 @@ function Booking() {
   }, [dispatch]);
 
   const { room_name: rawRoomName } = useParams();
-  // Decode URL-encoded room name (e.g. "Standard%20Suite" -> "Standard Suite")
-  // so it matches room.id even after a page refresh.
   const room_name = decodeURIComponent(rawRoomName || "");
   const { checkin, checkout, guests: initialGuests } = location.state || {};
 

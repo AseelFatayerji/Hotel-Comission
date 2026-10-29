@@ -1,12 +1,96 @@
+import {
+  faArrowRight,
+  faWifi,
+  faTv,
+  faSnowflake,
+  faPumpSoap,
+  faMugHot,
+  faLock,
+  faBellConcierge,
+  faBroom,
+  faBathtub,
+} from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useState, useRef, useMemo, useEffect } from "react";
 
 import { useAvailability } from "../components/AvailabilityCheck";
 import { fetchRooms } from "../Redux/Reducer";
-import RoomCard from "../components/Room_Card";
-import Loadings from "../components/Loadings";
+import Loadings from "../components/interactive/Loadings";
 
-function Room({ isMobile }) {
+const amenities = [
+  { icon: faWifi, label: "Free High-Speed Wi-Fi" },
+  { icon: faTv, label: "Smart TV" },
+  { icon: faSnowflake, label: "Air Conditioner" },
+  { icon: faPumpSoap, label: "Premium Toiletries" },
+  { icon: faMugHot, label: "Coffee" },
+  { icon: faLock, label: "Electronic Safe" },
+  { icon: faBathtub, label: "Private Bathroom" },
+  { icon: faBroom, label: "Daily Housekeeping" },
+  ];
+
+function RoomRow({ room, reverse, availableQty }) {
+  const navigate = useNavigate();
+  const effectiveQty = availableQty?.[room.id] ?? room.Quantity;
+  const isAvailable = effectiveQty > 0;
+  const go = () => isAvailable && navigate(`/Room/${room.id}`);
+
+  return (
+    <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10">
+      <img
+        src={room.img}
+        alt={room.id}
+        className={`h-64 w-full rounded-2xl object-cover md:h-72 ${
+          reverse ? "md:order-2" : ""
+        }`}
+      />
+      <div className={reverse ? "md:order-1" : ""}>
+        <div className="mb-3 flex items-center gap-3 text-xs text-neutral-500">
+          <span className="rounded-full Poppins bg-[#f5e92a] px-3 py-1 font-medium text-neutral-800">
+            From ${room.Price}/night
+          </span>
+        </div>
+        <h3 className="mb-3 font-['PT_Serif'] text-3xl font-bold text-neutral-800">
+          {room.id}
+        </h3>
+        {room.Disc && (
+          <p className="mb-4 max-w-sm text-sm leading-relaxed text-neutral-500">
+            {room.Disc}
+          </p>
+        )}
+        <div className="mb-6 flex flex-wrap gap-2">
+          {room.Features?.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md bg-[#efede4] px-3 py-1 text-xs text-neutral-500"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <button
+            onClick={go}
+            disabled={!isAvailable}
+            className="flex items-center gap-2 rounded-full bg-[#1f6f85] px-6 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            Book This Room
+            <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
+          </button>
+          <button
+            onClick={go}
+            className="rounded-full border border-neutral-200 bg-white px-6 py-2.5 text-sm text-neutral-700"
+          >
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Rooms() {
   const dispatch = useDispatch();
   const { rooms, status, error, unsubscribe, checkin, checkout } = useSelector(
     (state) => state.rooms,
@@ -21,137 +105,69 @@ function Room({ isMobile }) {
     };
   }, [dispatch]);
 
-  const [hoveredId, setHoveredId] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const scrollRef = useRef(null);
-
   const availableQty = useAvailability(checkin, checkout, rooms);
 
-  const availableRooms = useMemo(() => {
-    return rooms.filter((room) => room.Available === true);
-  }, [rooms]);
-
-  const reorderedRooms = useMemo(() => {
-    if (availableRooms.length < 2) return availableRooms;
-    const newRooms = [...availableRooms];
-    const first = newRooms[0];
-    const last = newRooms[newRooms.length - 1];
-    newRooms[0] = last;
-    newRooms[newRooms.length - 1] = first;
-    return newRooms;
-  }, [availableRooms]);
-
-  const bentoSpan = (index) => {
-    if (index === 0) return "col-span-2 row-span-2";
-    if (index === 3) return "col-span-2";
-    return "col-span-1 row-span-1";
-  };
-
-  const handleScroll = () => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const index = Math.round(el.scrollLeft / (el.offsetWidth * 0.8));
-    setActiveIndex(index);
-  };
-
-  const scrollTo = (index) => {
-    const el = scrollRef.current;
-    if (!el) return;
-    el.scrollTo({ left: index * (el.offsetWidth * 0.8), behavior: "smooth" });
-    setActiveIndex(index);
-  };
+  const availableRooms = useMemo(
+    () => rooms.filter((room) => room.Available === true),
+    [rooms],
+  );
 
   if (status === "loading") return <Loadings />;
   if (status === "failed") return <p>Error: {error}</p>;
 
   return (
-    <div id="Rooms" className={`w-screen h-fit bg-white py-5 space-y-5 pt-20 `}>
-      <label
-        className={`flex w-screen justify-center font-semibold flex-col ${
-          isMobile
-            ? " px-4 py-5 text-sm gap-1 sm:text-xl sm:gap-2"
-            : "pb-5 pl-[10%] pt-20 text-5xl gap-2"
-        }`}
-      >
-        Four rooms, same quality, different experiences. <br />
-        <b className="text-green-900 text-2xl">Choose your favorite.</b>
-      </label>
+    <div className="w-screen font-['DM_Sans']">
+      <header className="bg-[#1f6f85] px-6 py-14 text-center">
+        <p className="mb-2 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+          Accommodations
+        </p>
+        <h1 className="mb-3 font-['PT_Serif'] text-4xl font-bold text-white">
+          Rooms Crafted for Every Family
+        </h1>
+        <p className="mx-auto max-w-md text-sm leading-relaxed text-white/70">
+          Each room is thoughtfully designed to offer comfort, warmth, and a
+          sense of peaceful belonging.
+        </p>
+      </header>
 
-      {isMobile ? (
-        <div className="flex flex-col items-center gap-4">
-          <div
-            ref={scrollRef}
-            onScroll={handleScroll}
-            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth w-full gap-4 px-[10vw]"
-            style={{ scrollbarWidth: "none", WebkitOverflowScrolling: "touch" }}
-          >
-            {[...reorderedRooms].reverse().map((room, index) => (
-              <div
-                key={room.id}
-                className={`
-                  snap-center shrink-0 w-[80vw] h-[55vw] sm:w-[70vw] sm:h-[45vw]
-                  transition-all duration-300
-                  ${activeIndex === index ? "scale-100 opacity-100" : "scale-95 opacity-60"}
-                `}
-              >
-                <RoomCard
-                  img={room.img}
-                  name={room.id}
-                  roominfo={room}
-                  isMobile={isMobile}
-                  availableQty={availableQty}
-                />
-              </div>
-            ))}
-          </div>
-          <div className="flex gap-2">
-            {reorderedRooms.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => scrollTo(i)}
-                className={`rounded-full transition-all duration-300 ${
-                  i === activeIndex
-                    ? "w-5 h-2 bg-[#7BC24A]"
-                    : "w-2 h-2 bg-gray-300"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-4 grid-rows-2 gap-4 px-8 max-w-7xl mx-auto h-130">
-          {reorderedRooms.map((room, index) => (
-            <div
+      <section className="bg-[#faf9f4] px-6 py-16">
+        <div className="mx-auto flex max-w-5xl flex-col gap-16">
+          {availableRooms.map((room, i) => (
+            <RoomRow
               key={room.id}
-              className={`
-                ${bentoSpan(index)}
-                transition-all duration-400 ease-out z-10
-                ${
-                  hoveredId === null
-                    ? ""
-                    : hoveredId === room.id
-                      ? "scale-[1.04] z-20 brightness-100"
-                      : "scale-[0.94] brightness-60"
-                }
-              `}
-              onMouseEnter={() => setHoveredId(room.id)}
-              onMouseLeave={() => setHoveredId(null)}
+              room={room}
+              reverse={i % 2 === 1}
+              availableQty={availableQty}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-[#ebe8dc] px-6 py-14 text-center">
+        <p className="mb-2 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+          All Rooms Include
+        </p>
+        <h2 className="mb-3 font-['PT_Serif'] text-3xl font-bold text-neutral-800">
+          Standard Amenities for Every Guest
+        </h2>
+        <p className="mx-auto mb-10 max-w-md text-sm leading-relaxed text-neutral-500">
+          No matter which room you choose, every stay includes these thoughtful
+          comforts.
+        </p>
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-4">
+          {amenities.map(({ icon, label }) => (
+            <div
+              key={label}
+              className="flex items-center gap-3 rounded-xl bg-white px-4 py-4 text-left shadow-sm"
             >
-              <RoomCard
-                img={room.img}
-                name={room.id}
-                roominfo={room}
-                isMobile={isMobile}
-                availableQty={availableQty}
-              />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf5e0] text-[#7BC24A]">
+                <FontAwesomeIcon icon={icon} className="text-sm" />
+              </span>
+              <span className="text-sm text-neutral-700">{label}</span>
             </div>
           ))}
         </div>
-      )}
-      
-        <hr className="h-0.5 my-20 mx-10 bg-neutral-400 border-0" />
+      </section>
     </div>
   );
 }
-
-export default Room;
