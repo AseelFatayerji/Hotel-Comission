@@ -21,10 +21,10 @@ function CallToAction() {
             always welcome.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="rounded-full border border-[#4f9a2a] bg-[#3a7d1e] px-7 py-3 text-sm font-medium text-white">
+            <button className="rounded-full  bg-[#3a7d1e]  px-7 py-3 text-sm font-medium text-white hover:bg-[#649f3c]">
               Book Your Stay
             </button>
-            <button className="rounded-full border border-white/30 bg-white/15 px-7 py-3 text-sm font-medium text-white">
+            <button className="rounded-full bg-white/35 px-7 py-3 text-sm font-medium text-white hover:bg-white hover:text-black">
               Contact Us
             </button>
           </div>

@@ -40,15 +40,15 @@ function About() {
     },
   ];
   return (
-    <div className="flex justify-evenly px-10 py-50">
-      <div className="relative w-[60%] mb-20">
+    <div className="flex justify-evenly px-10 py-40">
+      <div className="relative w-[60%]">
         <img
           src="https://ik.imagekit.io/sas2seqly/LopInn/Boat%203.HEIC"
-          className="absolute top-10 left-5 rounded-2xl aspect-3/4 w-80"
+          className="absolute top-10 left-5 rounded-2xl aspect-3/3 w-90"
         />
         <img
           src="https://ik.imagekit.io/sas2seqly/LopInn/Guides.HEIC"
-          className="absolute -bottom-50 right-35 rounded-2xl aspect-3/4 w-60"
+          className="absolute bottom-10 right-35 rounded-2xl aspect-3/3 w-70"
         />
       </div>
       <div className="w-[40%]">

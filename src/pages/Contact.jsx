@@ -39,19 +39,27 @@ const socials = [
 const faqs = [
   {
     q: "What time is check-in and check-out?",
-    a: "Check-in is at 2:00 PM and check-out is at 11:00 AM. Early check-in and late check-out may be available on request.",
+    a: "Check-in is at 3PM to 8pm and check-out is at 12pm. Extended Check-in or Check-out time without explanation will have an additional cost. ",
   },
   {
     q: "Do you allow pets?",
-    a: "We love animals! Well-behaved pets are welcome in our garden-view rooms with prior arrangement. Please contact us before booking.",
+    a: "No, pets are not allowed.",
   },
   {
-    q: "Is breakfast included?",
-    a: "Yes! A complimentary family breakfast is included with all room types. We serve from 7:00 AM to 10:30 AM daily.",
+    q: "Is there an age limit for check-in?",
+    a: "Yes, the minimum age for check-in is 18",
   },
   {
     q: "Do you offer airport transfers?",
-    a: "Absolutely. We provide a convenient airport shuttle service. Please provide your flight details when booking.",
+    a: "Yes, but airport shuttle service has an additional cost of $23 with a minimum of 48h reservation beforehand.",
+  },
+   {
+    q: "Do you offer parking?",
+    a: "Yes, parking is available but not gaurenteed as the parking lot can  only fit 8 cars.",
+  },
+  {
+    q: "Are all rooms ADA accessible?",
+    a: "No, as the upper floors are only accessible by stairs.",
   },
 ];
 

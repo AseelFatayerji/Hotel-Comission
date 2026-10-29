@@ -85,16 +85,10 @@ function RoomRow({ room, reverse, availableQty }) {
           <button
             onClick={go}
             disabled={!isAvailable}
-            className="flex items-center gap-2 rounded-full bg-[#1f6f85] px-6 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex items-center gap-2 rounded-full bg-[#185a72] hover:bg-[#1f6f85] px-6 py-2.5 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             Book This Room
             <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
-          </button>
-          <button
-            onClick={go}
-            className="rounded-full border border-neutral-200 bg-white px-6 py-2.5 text-sm text-neutral-700"
-          >
-            View Details
           </button>
         </div>
       </div>
