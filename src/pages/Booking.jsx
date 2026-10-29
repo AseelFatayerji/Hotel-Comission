@@ -11,15 +11,97 @@ import {
   faStar,
   faUsers,
 } from "@fortawesome/free-solid-svg-icons";
+import { faFlag } from "@fortawesome/free-regular-svg-icons";
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { fetchRooms } from "../Redux/Reducer";
+import gallery from "../data/gallery.json"; 
 
 import Navbar from "../components/Navbar";
 import Footer from "./Footer";
 import PayementPopup from "../components/PayementPopup";
-import { faFlag } from "@fortawesome/free-regular-svg-icons";
+
+const isIK = (src) => src?.includes("ik.imagekit.io");
+const big = (src) => (isIK(src) ? `${src}?tr=w-1400,f-auto` : src);
+const small = (src) => (isIK(src) ? `${src}?tr=w-200,f-auto` : src);
+
+
+const findRoomImages = (roomName) => {
+  const exact = gallery.find((c) => c.title === roomName);
+  const first = roomName.split(" ")[0].toLowerCase();
+  const loose = gallery.find((c) => c.title.toLowerCase() === first);
+  return (exact || loose)?.images ?? [];
+};
+
+function Carousel({ images, children }) {
+  const [i, setI] = useState(0);
+  const n = images.length;
+  const go = (d) => setI((v) => (v + d + n) % n);
+  const btn =
+    "absolute top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/20 text-2xl text-white backdrop-blur hover:bg-white/40";
+
+  return (
+    <div>
+      <div className="relative aspect-4/3 w-150 overflow-hidden rounded-3xl bg-neutral-200">
+        {n > 0 && (
+          <img
+            key={images[i].src}
+            src={big(images[i].src)}
+            alt={images[i].alt}
+            className="h-full w-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
+        {n > 1 && (
+          <>
+            <button className={`${btn} left-3`} onClick={() => go(-1)} aria-label="Previous image">
+              ‹
+            </button>
+            <button className={`${btn} right-3`} onClick={() => go(1)} aria-label="Next image">
+              ›
+            </button>
+            <div className="absolute bottom-4 right-5 flex gap-1.5">
+              {images.map((_, d) => (
+                <button
+                  key={d}
+                  onClick={() => setI(d)}
+                  aria-label={`Image ${d + 1}`}
+                  className={`h-2 rounded-full transition-all ${
+                    d === i ? "w-5 bg-[#7BC24A]" : "w-2 bg-white/60"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+        <div className="absolute bottom-0 left-0 p-6 text-white">{children}</div>
+      </div>
+
+      {n > 1 && (
+        <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+          {images.map(({ src, alt }, d) => (
+            <button
+              key={src}
+              onClick={() => setI(d)}
+              className={`h-16 w-15 shrink-0 overflow-hidden rounded-xl border-2 ${
+                d === i ? "border-[#1f6f85]" : "border-transparent opacity-70"
+              }`}
+            >
+              <img src={small(src)} alt={alt} loading="lazy" className="aspect-2/2  object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const pill =
+  "flex items-center gap-3 rounded-full border border-[#e4e8d8] bg-[#f6f8ef] px-4 py-2.5 focus-within:border-[#1f6f85]";
+const pillInput = "w-full bg-transparent text-sm text-neutral-700 outline-none placeholder:text-neutral-400";
+const labelCls = "mb-1 block text-[11px] text-neutral-700";
+const pillIcon = "text-xs text-[#7BC24A]";
 
 function Booking() {
   const location = useLocation();
@@ -50,8 +132,8 @@ function Booking() {
   const [bookingName, SetName] = useState("");
   const [bookingEmail, SetEmail] = useState("");
   const [bookingNumber, SetPhone] = useState("");
-  const [bookingDateIn, setCheckIn] = useState(checkin || 0);
-  const [bookingDateOut, setCheckOut] = useState(checkout || 0);
+  const [bookingDateIn, setCheckIn] = useState(checkin || "");
+  const [bookingDateOut, setCheckOut] = useState(checkout || "");
 
   const [bookingGuests, setBookingGuests] = useState(initialGuests || 1);
   const [bookingCountry, setBookingCountry] = useState("");
@@ -79,6 +161,12 @@ function Booking() {
     return Price + extraGuestFee;
   }, [Price, extraGuestFee]);
 
+  const images = useMemo(() => {
+    const fromFolder = findRoomImages(room_name);
+    if (fromFolder.length) return fromFolder;
+    return img ? [{ src: img, alt: room_name }] : [];
+  }, [room_name, img]);
+
   const handleGuestChange = (e) => {
     const value = Number(e.target.value);
     if (value > Guests) {
@@ -101,245 +189,195 @@ function Booking() {
     e.preventDefault();
     setPopupStatus("loading");
   };
+
+  const stats = [
+    { icon: faUsers, label: "Guests", value: Guests },
+    { icon: faBed, label: "Bedroom", value: Beds },
+    { icon: faBath, label: "Bathroom", value: Baths },
+    { icon: faRuler, label: "Area", value: Size !== undefined ? `${Size} m²` : "" },
+  ];
+
   return (
     <>
       <Navbar />
       {status === "loading" ? (
-        <div className="h-screen w-screen bg-[#F9FAFB] px-5 pt-24 pb-5">
+        <div className="h-screen w-screen bg-[#faf9f4] px-5 pt-24 pb-5">
           Loading...
         </div>
       ) : (
-        <div className="flex justify-around h-fit w-screen bg-[#F9FAFB] px-5 pt-24 pb-5 flex-col gap-5 md:flex-row md:h-screen">
-          <div className="relative md:w-[55%] md:h-auto">
-            <img src={img} className="rounded-3xl h-full w-full" />
-            <div className="absolute rounded-3xl h-full w-full p-5 bottom-0 left-0 flex items-end text-5xl text-white  bg-linear-to-t from-black/70 via-black/20 to-transparent">
-              <div className="flex flex-col">
-                <span className="text-2xl line-through opacity-60">
-                  {extraGuestFee > 0 ? `$${Price}/Night` : ""}
-                </span>
-                ${totalPrice}/Night
-                {extraGuestFee > 0 && (
-                  <span className="text-sm font-light">
-                    Includes +${extraGuestFee} extra guest fee
+        <div className="w-screen bg-[#faf9f4] font-['DM_Sans']">
+          <header className="bg-[#1f6f85] px-6 pb-12 pt-32 text-center">
+            <h1 className="mb-3 text-4xl font-bold text-white md:text-5xl">
+              {room_name}
+            </h1>
+            <p className="text-sm text-white/75">
+              <FontAwesomeIcon icon={faStar} className="mr-1 text-[#f5e92a]" />
+              4.8 (100 reviews)
+            </p>
+          </header>
+
+          <div className="mx-auto grid max-w-6xl gap-8 px-6 py-12 md:grid-cols-[1.15fr_1fr]">
+            <div className="flex flex-col gap-6">
+              <Carousel key={room_name} images={images}>
+                <div className="flex flex-col text-4xl font-bold">
+                  <span className="text-lg font-normal line-through Poppins opacity-60">
+                    {extraGuestFee > 0 ? `$${Price}/Night` : ""}
                   </span>
+                  ${totalPrice}/Night
+                  {extraGuestFee > 0 && (
+                    <span className="text-sm font-light">
+                      Includes +${extraGuestFee} extra guest fee
+                    </span>
+                  )}
+                </div>
+              </Carousel>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {stats.map(({ icon, label, value }) => (
+                  <div
+                    key={label}
+                    className="flex flex-col items-center gap-1 rounded-2xl border border-neutral-200 bg-white px-3 py-4 text-center"
+                  >
+                    <FontAwesomeIcon icon={icon} className="text-xl text-[#7BC24A]" />
+                    <span className="text-xs text-neutral-500">{label}</span>
+                    <b className="text-sm font-medium text-neutral-800">{value}</b>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-3xl border border-neutral-200 bg-white p-6">
+                <h2 className="mb-2 text-xl font-bold text-neutral-800">
+                  About this room
+                </h2>
+                <p className="text-sm leading-relaxed text-neutral-500">{Disc}</p>
+                {Req && (
+                  <p className="mt-5 border-t border-neutral-200 pt-5 text-center text-lg font-semibold text-red-600">
+                    {Req}
+                  </p>
                 )}
               </div>
             </div>
-          </div>
-          <div className="h-full flex flex-col gap-10 pb-5 pr-2 w-full md:w-[40%] md:overflow-y-auto">
-            <div className="px-3 py-15 bg-white rounded-2xl shadow-[6px_5px_6px_0px_rgba(0,0,0,0.1)] Poppins md:px-10 md:py-10">
-              <div className="py-4">
-                <FontAwesomeIcon icon={faStar} className="text-[#87d551]" /> 4.8
-                (100 reviews)
-              </div>
-              <label className="text-3x3 py-1 font-bold">{room_name}</label>
-              <div className="w-full border-t border-[#d3d3d3] my-8" />
-              <div className="flex justify-evenly gap-1 md:gap-4">
-                <div
-                  className="px-3 py-1 bg-[#F9FAFB] flex flex-col text-center justify-center content-center
-             rounded-2xl w-fit md:py-4 md:px-6"
-                >
-                  <FontAwesomeIcon
-                    icon={faUsers}
-                    className="text-[#87d551] self-center text-lg md:text-2xl"
-                  />
-                  <b className="text-neutral-400 font-light text-sm md:text-md">
-                    Guests
-                  </b>
-                  <b className="text-xs font-normal"> {Guests}</b>
-                </div>
-                <div
-                  className="px-3 py-1 bg-[#F9FAFB] flex flex-col text-center justify-center content-center
-             rounded-2xl w-fit md:py-4 md:px-6"
-                >
-                  <FontAwesomeIcon
-                    icon={faBed}
-                    className="text-[#87d551] self-center text-lg md:text-2xl"
-                  />
-                  <b className="text-neutral-400 font-light text-sm md:text-md">
-                    Bedroom
-                  </b>
-                  <b className="text-xs font-normal">{Beds}</b>
-                </div>
-                <div
-                  className="px-3 py-1 bg-[#F9FAFB] flex flex-col text-center justify-center content-center
-             rounded-2xl w-fit md:py-4 md:px-6"
-                >
-                  <FontAwesomeIcon
-                    icon={faBath}
-                    className="text-[#87d551] self-center text-lg md:text-2xl"
-                  />
-                  <b className="text-neutral-400 font-light text-sm md:text-md">
-                    Bathroom
-                  </b>
-                  <b className="text-xs font-normal"> {Baths}</b>
-                </div>
-                <div
-                  className="px-3 py-1 bg-[#F9FAFB] flex flex-col text-center justify-center content-center
-             rounded-2xl md:py-4 md:px-4"
-                >
-                  <FontAwesomeIcon
-                    icon={faRuler}
-                    className="text-[#87d551] self-center text-lg md:text-2xl"
-                  />
-                  <b className="text-neutral-400 font-light text-sm md:text-md">
-                    Area
-                  </b>
-                  <b className="text-xs font-normal">{Size} m²</b>
-                </div>
-              </div>
-              <div className="w-full border-t  border-[#d3d3d3] my-8" />
-              <div>
-                <label className="text-2xl">About this room</label>
-                <p className="text-pretty text-lg font-light md:text-xl">
-                  {Disc}
-                </p>
-              </div>
-              <div className="w-full border-t  border-[#d3d3d3] my-8" />
-              <div className="text-center text-2xl font-semibold text-red-600">
-                {Req}
-              </div>
-            </div>
+
             {Req == "" && (
-              <div className="px-5 py-10 flex flex-col gap-8 bg-white rounded-2xl shadow-[6px_5px_6px_0px_rgba(0,0,0,0.1)] md:px-10 md:py-15">
-                <label className="flex text-4xl w-full justify-center p-5 gap-2 md:text-6xl">
-                  Book Your <b className="text-[#87d551] underline">Stay</b>
+              <form
+                onSubmit={handleSubmit}
+                className="flex h-fit flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm md:sticky md:top-24"
+              >
+                <h2 className="mb-1 text-2xl font-bold text-neutral-800">
+                  Book Your Stay
+                </h2>
+
+                <label>
+                  <span className={labelCls}>Name</span>
+                  <div className={pill}>
+                    <FontAwesomeIcon icon={faUser} className={pillIcon} />
+                    <input
+                      type="text"
+                      placeholder="Enter Your Full Name"
+                      className={pillInput}
+                      onChange={(e) => SetName(e.target.value)}
+                    />
+                  </div>
                 </label>
-                <form
-                  className="Poppins flex flex-col gap-10"
-                  onSubmit={handleSubmit}
-                >
-                  <div className="text-left flex flex-col">
-                    Name
-                    <div className="flex">
-                      <FontAwesomeIcon
-                        icon={faUser}
-                        className="border-2 bg-[#F9FAFB] border-neutral-300 py-4 border-r-0 px-2 rounded-l-md"
-                      />
-                      <input
-                        type="text"
-                        alt="enter your name"
-                        placeholder="Enter Your Full Name"
-                        className="border-2 border-neutral-403 py-1 px-2 rounded-r-md grow w-full"
-                        onChange={(e) => {
-                          SetName(e.target.value);
-                        }}
-                      />
-                    </div>
+
+                <label>
+                  <span className={labelCls}>Email</span>
+                  <div className={pill}>
+                    <FontAwesomeIcon icon={faEnvelope} className={pillIcon} />
+                    <input
+                      type="email"
+                      placeholder="your-email@mail.com"
+                      className={pillInput}
+                      onChange={(e) => SetEmail(e.target.value)}
+                    />
                   </div>
-                  <div className="text-left flex flex-col">
-                    Email
-                    <div className="flex">
-                      <FontAwesomeIcon
-                        icon={faEnvelope}
-                        className="border-2 bg-[#F9FAFB]  border-neutral-300 py-4 border-r-0 px-2 rounded-l-md"
-                      />
-                      <input
-                        type="email"
-                        alt="enter your email"
-                        placeholder="your-email@mail.com"
-                        className="border-2 border-neutral-403 py-1 px-2 rounded-r-md grow w-full"
-                        onChange={(e) => {
-                          SetEmail(e.target.value);
-                        }}
-                      />
-                    </div>
+                </label>
+
+                <label>
+                  <span className={labelCls}>Phone Number</span>
+                  <div className={pill}>
+                    <FontAwesomeIcon icon={faPhone} className={pillIcon} />
+                    <input
+                      type="number"
+                      placeholder="123456789"
+                      className={pillInput}
+                      onChange={(e) => SetPhone(e.target.value)}
+                    />
                   </div>
-                  <div className="text-left flex flex-col">
-                    Phone Number
-                    <div className="flex">
-                      <FontAwesomeIcon
-                        icon={faPhone}
-                        className="border-2 bg-[#F9FAFB]  border-neutral-300 py-4 border-r-0 px-2 rounded-l-md"
-                      />
-                      <input
-                        type="number"
-                        alt="enter your number"
-                        placeholder="123456789"
-                        className="border-2 border-neutral-403 py-1 px-2 rounded-r-md grow w-full"
-                        onChange={(e) => {
-                          SetPhone(e.target.value);
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className="text-left flex flex-col">
-                    Guests
-                    <div className="flex">
-                      <FontAwesomeIcon
-                        icon={faUsers}
-                        className="border-2 bg-[#F9FAFB]  border-neutral-300 py-4 border-r-0 px-2 rounded-l-md"
-                      />
+                </label>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <label>
+                    <span className={labelCls}>Guests</span>
+                    <div className={pill}>
+                      <FontAwesomeIcon icon={faUsers} className={pillIcon} />
                       <input
                         type="number"
                         min={1}
                         max={Guests}
                         value={bookingGuests}
                         onChange={handleGuestChange}
-                        className="border-2 border-neutral-403 py-1 px-2 rounded-r-md grow w-full"
+                        className={pillInput}
                       />
                     </div>
-                    {guestError && (
-                      <span className="text-red-500 text-sm mt-1">
-                        {guestError}
-                      </span>
-                    )}
-                    {bookingGuests > 2 && (
-                      <span className="text-orange-500 text-sm mt-1">
-                        +${extraGuestFee} extra guest fee applied
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-left flex flex-col">
-                    Country
-                    <div className="flex">
-                      <FontAwesomeIcon
-                        icon={faFlag}
-                        className="border-2 bg-[#F9FAFB]  border-neutral-300 py-4 border-r-0 px-2 rounded-l-md"
-                      />
+                  </label>
+                  <label>
+                    <span className={labelCls}>Country</span>
+                    <div className={pill}>
+                      <FontAwesomeIcon icon={faFlag} className={pillIcon} />
                       <input
                         type="text"
                         value={bookingCountry}
                         onChange={handleCountryChange}
-                        className="border-2 border-neutral-403 py-1 px-2 rounded-r-md grow w-full"
+                        className={pillInput}
                       />
                     </div>
+                  </label>
+                </div>
+                {guestError && (
+                  <span className="-mt-2 text-sm text-red-500">{guestError}</span>
+                )}
+                {bookingGuests > 2 && (
+                  <span className="-mt-2 text-sm text-orange-500">
+                    +${extraGuestFee} extra guest fee applied
+                  </span>
+                )}
+
+                <label>
+                  <span className={labelCls}>
+                    Check In - Arrival (Costa Rica) approximate
+                  </span>
+                  <div className={pill}>
+                    <input
+                      type="datetime-local"
+                      value={bookingDateIn}
+                      onChange={(e) => setCheckIn(e.target.value)}
+                      className={pillInput}
+                    />
                   </div>
-                  <div className="flex justify-between gap-10 text-sm md:text-lg">
-                    <div>
-                      Check In - Arrival (Costa Rica) aproximate
-                      <br />
-                      <input
-                        type="datetime-local"
-                        alt="check in date"
-                        value={bookingDateIn}
-                        onChange={(e) => {
-                          setCheckIn(e.target.value);
-                        }}
-                      />
-                    </div>
-                    <div>
-                      Check Out - Departure (Costa Rica) aproximate
-                      <br />
-                      <input
-                        type="datetime-local"
-                        alt="check out date"
-                        value={bookingDateOut}
-                        onChange={(e) => {
-                          setCheckOut(e.target.value);
-                        }}
-                      />
-                    </div>
+                </label>
+                <label>
+                  <span className={labelCls}>
+                    Check Out - Departure (Costa Rica) approximate
+                  </span>
+                  <div className={pill}>
+                    <input
+                      type="datetime-local"
+                      value={bookingDateOut}
+                      onChange={(e) => setCheckOut(e.target.value)}
+                      className={pillInput}
+                    />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="w-fit px-6 py-2 self-center text-xl rounded-lg border-2 border-[#87d551] custom-button md:text-3xl"
-                  >
-                    Book Now
-                  </button>
-                </form>
-              </div>
+                </label>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="mt-2 rounded-full bg-[#1f6f85] py-3 text-sm font-medium text-white disabled:opacity-50"
+                >
+                  Book Now
+                </button>
+              </form>
             )}
           </div>
         </div>
