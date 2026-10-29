@@ -25,7 +25,7 @@ function Footer() {
                 Land Of {isMobile && <br />} Peace
               </div>
               <a
-                href="#Contact"
+                href="/Contact"
                 className="text-sm hover:underline hover:text-white"
               >
                 Contact

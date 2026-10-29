@@ -138,20 +138,17 @@ function RoomResult({ room, isAvailable }) {
           isAvailable ? "" : "opacity-60"
         }`}
       >
-        <div>
-          <h3 className="font-['PT_Serif'] text-base font-bold text-neutral-800">
+        <div className="justify-between flex flex-col h-full">
+          <h3 className="font-['PT_Serif'] text-2xl  font-bold text-neutral-800">
             {room.id}
           </h3>
-          <p className="mb-3 text-[11px] text-neutral-500">
-            {[room.Bed, room.Size && `${room.Size} m²`].filter(Boolean).join("  ·  ")}
-          </p>
           {isAvailable ? (
-            <span className="flex items-center gap-1.5 text-[11px] text-[#5aa832]">
+            <span className="flex items-center gap-1.5 text-sm Poppins text-[#7BC24A]">
               <FontAwesomeIcon icon={faCircleCheck} />
               Available for your dates
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-[11px] text-[#c9565f]">
+            <span className="flex items-center gap-1.5 text-sm Poppins text-[#bf1e2e]">
               <FontAwesomeIcon icon={faCircleXmark} />
               Not available for selected dates
             </span>
@@ -245,19 +242,19 @@ export default function Availability() {
 
   return (
     <div className="w-screen bg-[#faf9f4] font-['DM_Sans']">
-      <header className="bg-[#1f6f85] px-6 py-16 text-center">
-        <p className="mb-2 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+      <header className="bg-[#1f6f85] px-6 py-22 text-center">
+        <p className="mb-2 text-[11px] uppercase tracking-widest Poppins font-bold text-[#7BC24A]">
           Plan Your Visit
         </p>
         <h1 className="mb-3 font-['PT_Serif'] text-4xl font-bold text-white">
           Check Availability
         </h1>
         <p className="text-sm text-white/70">
-          Select your dates and find the perfect room for your family getaway.
+          Select your dates and find the perfect room for your getaway.
         </p>
       </header>
 
-      <div className="mx-auto -mt-0 max-w-4xl px-6 pt-5">
+      <div className="mx-auto mt-0 max-w-4xl px-6 pt-5">
         <div className="flex flex-wrap items-center gap-y-4 rounded-full bg-white px-8 py-4 shadow-md">
           <label className={`${field} flex-1`}>
             <span className={label}>Check In</span>
@@ -363,7 +360,7 @@ export default function Availability() {
         </aside>
 
         <main ref={resultsRef}>
-          <p className="mb-1 text-[11px] uppercase tracking-widest text-[#7BC24A]">
+          <p className="mb-1 text-[11px] uppercase tracking-widest Poppins text-bold text-[#7BC24A]">
             Available Rooms
           </p>
           <h2 className="mb-5 font-['PT_Serif'] text-2xl font-bold text-neutral-800">
