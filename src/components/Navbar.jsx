@@ -15,20 +15,22 @@ function Navbar({ isMobile }) {
           />
         </div>
         <div className="h-fit px-1 py-2 text-sm rounded-full justify-evenly gap-1 hidden font-bold md:text-lg md:px-4 md:gap-10 md:flex">
-          <NavLink to="/#Hero">Home</NavLink>
-          <NavLink to="/#Rooms">Rooms</NavLink>
-          <NavLink to="/#Contact">Contact</NavLink>
+          <NavLink to="/">Home</NavLink>
+          <NavLink to="/Rooms">Rooms</NavLink>
+          <NavLink to="/Availability">Availability</NavLink>
+          <NavLink to="/Gallery">Gallery</NavLink>
+          <NavLink to="/Contact">Contact</NavLink>
         </div>
         <div>
           <button
-          className={`rounded-full Poppins bg-[#357A1E] hover:bg-[#649f3c] text-white font-medium text-sm transition-colors py-3.5 px-7 whitespace-nowrap ${
-            isMobile ? "col-span-2 w-full" : "w-fit"
-          }`}
-          href="/Rooms"
-          aria-label="book now button"
-        >
-          Book Now
-        </button>
+            className={`rounded-full Poppins bg-[#357A1E] hover:bg-[#649f3c] text-white font-medium text-sm transition-colors py-3.5 px-7 whitespace-nowrap ${
+              isMobile ? "col-span-2 w-full" : "w-fit"
+            }`}
+            href="/Rooms"
+            aria-label="book now button"
+          >
+            Book Now
+          </button>
         </div>
         {/* <!-- From Uiverse.io by vk-uiux -->  */}
         {isMobile && (

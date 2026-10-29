@@ -9,6 +9,8 @@ import ScrollToTop from "./components/interactive/ScrollReset";
 
 import "./css/App.css";
 import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import Room from "./pages/Rooms";
+import Contact from "./pages/Contact";
 
 function App() {
   const dispatch = useDispatch();
@@ -31,6 +33,10 @@ function App() {
           <Routes>
             <Route path="/" element={<MainPage />} />
             <Route path="/Room/:room_name" element={<Booking />} />
+            <Route path="/Availability" element={<Availability />} />
+            <Route path="/Gallery" element={<Gallery />} />
+            <Route path="/Rooms" element={<Room />} />
+            <Route path="/Contact" element={<Contact />} />
           </Routes>
         </Router>
       </PayPalScriptProvider>
