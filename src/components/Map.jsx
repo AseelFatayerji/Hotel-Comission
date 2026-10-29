@@ -1,6 +1,6 @@
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
 import { useRef } from "react";
-import Loadings from "./Loadings";
+import Loadings from "./interactive/Loadings";
 
 const libraries = ["marker", "places"];
 

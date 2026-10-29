@@ -14,6 +14,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMediaQuery } from "react-responsive";
 import About from "./About";
 import Numbers from "../components/Numbers";
+import Promotions from "../components/Promotions";
+import Gallery from "../components/MiniGallery";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,14 +29,15 @@ function MainPage() {
       </div>
       <div className="cover-wrapper bg-white ">
         <div className="section2">
-          <About isMobile={isMobile}/>
-          <Numbers isMobile={isMobile}/>
+          <About isMobile={isMobile} />
+          <Numbers isMobile={isMobile} />
         </div>
         <div className="section3 overflow-hidden">
           {/* <Testimonials isMobile={isMobile} /> */}
         </div>
         <div className="section4 ">
-          <Contact isMobile={isMobile} />
+          <Promotions isMobile={isMobile} />
+          <Gallery isMobile={isMobile}/>
           <div className="bg-[#3B5388]">
             <Footer />
           </div>

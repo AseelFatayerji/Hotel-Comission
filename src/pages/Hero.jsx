@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchRooms, setDates } from "../Redux/Reducer";
 import { useAvailability } from "../components/AvailabilityCheck";
-import Loadings from "../components/Loadings";
-import Socails from "../components/Socails";
+import Loadings from "../components/interactive/Loadings";
+import Socails from "../components/interactive/Socails";
 
 /* Small inline icons (no extra dependency) */
 const Icon = ({ children }) => (
