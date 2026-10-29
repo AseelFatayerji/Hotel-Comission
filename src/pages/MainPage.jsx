@@ -16,6 +16,7 @@ import About from "./About";
 import Numbers from "../components/Numbers";
 import Promotions from "../components/Promotions";
 import Gallery from "../components/MiniGallery";
+import CallToAction from "../components/CallToAction";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,10 +38,8 @@ function MainPage() {
         </div>
         <div className="section4 ">
           <Promotions isMobile={isMobile} />
-          <Gallery isMobile={isMobile}/>
-          <div className="bg-[#3B5388]">
-            <Footer />
-          </div>
+          <Gallery isMobile={isMobile} />
+          <CallToAction />
         </div>
       </div>
     </>
