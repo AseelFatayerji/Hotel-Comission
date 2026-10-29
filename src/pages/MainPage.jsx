@@ -12,6 +12,8 @@ import { useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMediaQuery } from "react-responsive";
+import About from "./About";
+import Numbers from "../components/Numbers";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,20 +21,23 @@ function MainPage() {
   const isMobile = useMediaQuery({ query: "(max-width: 850px)" });
   return (
     <>
-      <Navbar isMobile={isMobile}/>
+      <Navbar isMobile={isMobile} />
       <div className="section1">
         <Hero isMobile={isMobile} />
       </div>
       <div className="cover-wrapper bg-white ">
         <div className="section2">
-          <Room isMobile={isMobile} />
+          <About isMobile={isMobile}/>
+          <Numbers isMobile={isMobile}/>
         </div>
         <div className="section3 overflow-hidden">
-          <Testimonials isMobile={isMobile} />
+          {/* <Testimonials isMobile={isMobile} /> */}
         </div>
         <div className="section4 ">
           <Contact isMobile={isMobile} />
-          <div className="bg-[#3B5388]"><Footer /></div>
+          <div className="bg-[#3B5388]">
+            <Footer />
+          </div>
         </div>
       </div>
     </>
